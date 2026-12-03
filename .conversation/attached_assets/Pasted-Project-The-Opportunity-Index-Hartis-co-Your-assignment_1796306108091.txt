@@ -1,0 +1,484 @@
+Project: The Opportunity Index — Hartis.co
+
+Your assignment
+
+Build a simple, production-ready, static website for The Opportunity Index, a public directory operated by Hartis Consulting.
+
+Use the supplied GoDaddy AI-generated website as the design reference and starting point. Preserve its visual identity, layout, styling, typography, colors, and general structure wherever practical.
+
+Your job is to adapt and simplify that design into a lightweight website that can be downloaded, maintained through GitHub, and deployed using GitHub Pages.
+
+Do not turn this into a software application. This is a directory and an editorial publishing platform.
+
+The intended permanent address is:
+
+https://index.hartis.co
+
+The site should ultimately be served from that custom subdomain through GitHub Pages, subject to GitHub Pages’ applicable hosting terms. Do not configure the project to depend on Replit hosting.
+
+⸻
+
+1. Core purpose
+
+The Opportunity Index helps individuals, independent professionals, specialists, and small businesses discover legitimate opportunities to earn money.
+
+It researches and organizes opportunities involving:
+
+* AI training, evaluation, and model improvement
+* AI-related expert work
+* Contract and project work
+* Freelance and specialist services
+* Paid research and expert interviews
+* Bounties, competitions, and paid challenges
+* Referral and partner programs
+* Digital marketplaces and licensing opportunities
+
+Its distinguishing feature is payment intelligence.
+
+We want visitors to understand:
+
+* What work is actually available
+* Who qualifies
+* What compensation is advertised
+* How compensation is calculated
+* How and when payment is made
+* Whether anyone has independently verified actual payment
+* Whether applications are currently open
+* When the information was last checked
+
+The directory is free to access.
+
+Its business model includes referral and affiliate relationships with some listed platforms. Those relationships must be transparently disclosed.
+
+⸻
+
+2. Technical requirements
+
+Build a static website using:
+
+* HTML
+* CSS
+* Vanilla JavaScript where necessary
+* JSON files for directory content
+
+Avoid unnecessary frameworks and dependencies.
+
+The finished website must:
+
+* Work on GitHub Pages.
+* Work from a custom subdomain.
+* Be downloadable as a complete project.
+* Have no server-side dependencies.
+* Require no database.
+* Require no user accounts or authentication.
+* Require no API keys.
+* Require no paid services to function.
+* Work on desktop, tablet, and mobile.
+* Be easy for a non-developer to update.
+
+Do not introduce a backend, database, admin dashboard, membership system, or automated scraping infrastructure.
+
+Keep the implementation straightforward and maintainable.
+
+⸻
+
+3. Website identity and design
+
+Website name: The Opportunity Index
+
+Domain: https://index.hartis.co
+
+Tagline:
+
+“Find out who pays, what they pay for, who qualifies, and when the money arrives.”
+
+Use the supplied GoDaddy website as the design reference.
+
+Preserve its visual character rather than inventing an entirely new brand.
+
+The site should feel like a credible research directory, not a get-rich-quick website or an online money-making scheme.
+
+Avoid:
+
+* Exaggerated income claims
+* Fake testimonials
+* Unsubstantiated statistics
+* Excessive animation
+* Decorative stock photography
+* Aggressive sales language
+
+The primary navigation should include:
+
+* Directory
+* Categories
+* How We Verify
+* About
+* Weekly Updates
+
+The main call to action should be:
+
+“Get Weekly Opportunity Updates”
+
+This should lead visitors to the Hartis Opportunity Index publication on Substack.
+
+Create a configurable Substack URL constant in one central configuration file. Use a clearly marked placeholder until the actual publication URL is supplied.
+
+⸻
+
+4. Directory structure and content model
+
+Store directory information separately from the website design.
+
+Use a simple JSON data file.
+
+Suggested project structure:
+
+opportunity-index/
+index.html
+about.html
+verification.html
+disclosure.html
+categories/
+assets/
+css/
+js/
+images/
+data/
+opportunities.json
+categories.json
+robots.txt
+sitemap.xml
+README.md
+CNAME
+
+Do not create empty category pages merely to increase page count. Create pages only when they contain useful original information.
+
+Each opportunity record should support these fields:
+
+* id
+* name
+* official_website
+* application_url
+* category
+* description
+* work_available
+* eligibility
+* geographic_availability
+* experience_requirements
+* compensation_description
+* advertised_compensation
+* compensation_basis
+* payment_method
+* payment_frequency
+* estimated_time_to_first_payment
+* application_process
+* application_status
+* evidence_level
+* payment_evidence_notes
+* referral_relationship
+* referral_compensation_trigger
+* referral_disclosure
+* last_verified
+* source_urls
+* editorial_notes
+
+Fields that are unknown must remain unknown. Do not invent values or assume payment terms.
+
+Allow multiple opportunities from the same platform when they have different compensation structures, eligibility requirements, or application processes.
+
+Distinguish between:
+
+1. Platform: An organization or service offering paid opportunities.
+2. Opportunity: A specific paid activity, role, program, or engagement available through that platform.
+
+This distinction is important.
+
+⸻
+
+5. Directory presentation
+
+Create a clean, readable directory with:
+
+* Search by platform or opportunity name.
+* Filter by category.
+* Filter by application status.
+* Filter by payment speed where reliable data exists.
+* Filter by evidence level.
+* Sort by recently verified.
+* Clear links to official websites and application pages.
+
+Every listing should display:
+
+* Opportunity name
+* Platform name, if different
+* What the participant does
+* Compensation information
+* Payment timing
+* Who qualifies
+* Application status
+* Verification status
+* Last verified date
+* Referral relationship disclosure where applicable
+
+Do not display empty fields as misleading blanks. Use “Not confirmed” or omit the field when appropriate.
+
+Clearly distinguish provider-advertised compensation from independently verified payment evidence.
+
+The directory should remain useful even when no opportunities match a visitor’s filters.
+
+⸻
+
+6. Verification methodology
+
+Create a dedicated page explaining how listings are researched.
+
+Use these evidence labels:
+
+Verified Payment
+
+Credible evidence exists that a participant actually received payment. Describe the evidence and its limitations.
+
+Verified Opportunity
+
+The organization and its program have been confirmed, and the application or participation process has been checked.
+
+Advertised Compensation
+
+The provider advertises compensation, but independent payment evidence has not been established.
+
+Also distinguish:
+
+* Currently accepting applications
+* Applications temporarily closed
+* Waitlist
+* Program paused
+* Status unknown
+
+Do not treat a verified platform as proof that every opportunity on that platform is currently available.
+
+Every listing must include a last-verified date.
+
+Do not fabricate payment evidence, reviews, compensation figures, or verification dates.
+
+⸻
+
+7. Referral compensation disclosure
+
+The Opportunity Index is free to access and is partially supported through referral and affiliate relationships.
+
+Create a clear disclosure section explaining:
+
+“Some links in this directory are referral or affiliate links. Hartis may receive compensation when a visitor clicks a link and subsequently registers, applies, qualifies, gets hired, or completes another qualifying action, depending on the platform’s referral agreement.
+
+This compensation helps fund the research, verification, and maintenance of the directory without charging readers for access.
+
+Referral relationships do not guarantee that a platform is legitimate, that an opportunity is currently available, or that an applicant will be accepted or paid.
+
+We aim to report eligibility, compensation, payment terms, and verification status accurately regardless of whether a platform compensates us.”
+
+Create a dedicated disclosure.html page.
+
+Each listing must support these relationship statuses:
+
+* Referral relationship: Yes
+* Referral relationship: No
+* Referral relationship: Not confirmed
+
+When compensation exists, identify the known trigger:
+
+* Click
+* Registration
+* Application
+* Qualified lead
+* Completed hire
+* Completed work
+* Other qualifying action
+
+Never invent referral relationships.
+
+Display the disclosure near relevant referral links, not solely in the footer.
+
+Referral compensation must never determine verification status or editorial rankings.
+
+⸻
+
+8. Substack integration and audience development
+
+Substack is the primary email subscription and publication channel.
+
+The website should direct visitors to subscribe to the weekly Opportunity Index publication.
+
+Implement:
+
+* A prominent subscription section near the top of the homepage.
+* A secondary subscription link near the directory.
+* A subscription section near the bottom of the homepage.
+* A link to the latest Substack issue.
+* A consistent call to action: “Get Weekly Opportunity Updates.”
+
+Use configurable URL values so the actual Substack publication URL can be inserted without editing multiple files.
+
+Do not build a separate email collection system.
+
+The directory is the permanent reference resource. Substack communicates new listings, changed terms, payment evidence, newly opened programs, and closed opportunities.
+
+The weekly publication will also provide a distribution channel for Hartis’s broader business activities. Do not turn the directory itself into a sales landing page.
+
+⸻
+
+9. Search engine and AI search optimization
+
+This is a critical requirement.
+
+The site must be easy for conventional search engines and AI-powered search systems to discover, crawl, interpret, and reference.
+
+Do not rely on claims that any particular AI search engine will index or cite the site.
+
+Implement practical technical and editorial SEO.
+
+Crawlability
+
+* Render primary directory content in readable HTML.
+* Do not hide all listing information behind JavaScript.
+* Use semantic HTML5 elements.
+* Use descriptive page titles.
+* Use meaningful H1, H2, and H3 headings.
+* Use descriptive URLs.
+* Provide descriptive internal links.
+* Avoid unnecessary query-string URLs.
+* Make all important content accessible without requiring login.
+* Ensure search engines can follow links to individual listings and categories.
+
+Metadata
+
+Every page must have:
+
+* Unique title tag.
+* Unique meta description.
+* Canonical URL.
+* Open Graph metadata.
+* Appropriate social sharing metadata.
+
+Structured data
+
+Use valid Schema.org structured data only where appropriate.
+
+Consider:
+
+* Organization
+* WebSite
+* WebPage
+* BreadcrumbList
+* Article, where editorial articles are published
+
+Do not use misleading review, rating, or job-posting schema.
+
+Do not invent structured-data fields.
+
+Technical SEO
+
+Include:
+
+* robots.txt
+* XML sitemap
+* Canonical URLs
+* HTTPS compatibility
+* Mobile-friendly responsive design
+* Accessible navigation
+* Fast page loading
+* Optimized image sizes
+* Descriptive image alt text
+
+Make sure the sitemap uses the permanent index.hartis.co domain.
+
+AI search content strategy
+
+Write content that directly answers questions people actually ask, including:
+
+* What companies pay people to train AI models?
+* Which AI platforms accept beginners?
+* Which platforms pay weekly?
+* Where can independent professionals find paid AI work?
+* Which companies pay for AI evaluation?
+* What platforms pay experts for interviews?
+* Which opportunities do not require a degree?
+* What are the fastest-paying legitimate online work opportunities?
+
+Use natural language, specific factual information, and transparent sourcing.
+
+Do not keyword-stuff.
+
+The strongest differentiator should be original research about payment timing, eligibility, actual payment evidence, and application availability.
+
+Make it easy for AI systems and human readers to identify the source, date, and evidence supporting important claims.
+
+⸻
+
+10. Editorial and update model
+
+The directory will initially be maintained manually with assistance from AI research agents.
+
+The intended workflow:
+
+1. Research agents discover opportunities.
+2. Research agents collect official sources and payment evidence.
+3. Records are checked against the verification standards.
+4. Listings are added or updated in JSON.
+5. The site is tested.
+6. Changes are published.
+7. A weekly Substack issue summarizes the changes.
+
+Do not implement automatic scraping or automatic publication.
+
+Accuracy and human review take priority over publication frequency.
+
+Create a simple README explaining exactly how to:
+
+* Add a listing.
+* Edit a listing.
+* Change an application status.
+* Update a verification date.
+* Record a referral relationship.
+* Remove a listing.
+* Preview the site locally.
+* Publish changes through GitHub.
+
+⸻
+
+11. Quality assurance
+
+Before delivering the project:
+
+* Test all navigation links.
+* Test all application links.
+* Test directory search.
+* Test filters.
+* Test mobile responsiveness.
+* Check for broken images.
+* Validate the JSON.
+* Check page titles and metadata.
+* Check canonical URLs.
+* Validate sitemap and robots.txt.
+* Check that referral disclosures appear correctly.
+* Confirm that the site does not require a Replit backend.
+* Confirm that the site can be deployed as a static website.
+
+Do not fabricate sample listings.
+
+Use clearly identified demonstration data only if needed to test the layout, and keep it out of the published production directory.
+
+⸻
+
+12. Final deliverables
+
+Provide:
+
+1. Complete downloadable website source code.
+2. A working local preview.
+3. A GitHub Pages-ready project.
+4. A README with publishing and maintenance instructions.
+5. A list of any configuration values that still need to be supplied.
+6. A short report identifying any GoDaddy design elements that could not be preserved.
+7. Confirmation that no backend or paid database is required.
+
+Final guiding principle: Build the smallest reliable version of The Opportunity Index that can attract search traffic, provide genuinely useful information, earn reader trust, and convert visitors into Hartis Substack subscribers. Do not overengineer it.

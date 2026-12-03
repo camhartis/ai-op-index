@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "The Opportunity Index"
+description = "A free, independently researched directory helping individuals and small businesses compare paid opportunities, compensation, eligibility, and payment evidence."
+version = "1.0.0"
+id = "artifacts/opportunity-index"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22879
+
+[services.development]
+run = "pnpm --filter @workspace/opportunity-index run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/opportunity-index", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/opportunity-index/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22879"
+BASE_PATH = "/"

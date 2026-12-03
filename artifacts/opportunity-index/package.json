@@ -1,0 +1,15 @@
+{
+  "name": "@workspace/opportunity-index",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.ts --host 0.0.0.0",
+    "build": "vite build --config vite.config.ts && node scripts/build-static-content.mjs",
+    "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
+    "check": "node --check assets/js/site.js && node --check assets/js/config.js && node --check scripts/build-static-content.mjs"
+  },
+  "devDependencies": {
+    "vite": "^7.3.7"
+  }
+}
