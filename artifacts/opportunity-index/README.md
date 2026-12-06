@@ -4,7 +4,7 @@ A small, static editorial directory operated by Hartis Consulting. The delivered
 
 ## Directory status
 
-Production opportunity data is intentionally empty (`data/opportunities.json`). No listings, payment evidence, reviews, statistics, or verification dates have been invented. Category descriptions explain research areas, not verified programs. Keep unknown information unknown; do not publish a record until sources and a genuine last-verified date are available.
+The directory now holds 10 listings, all at Advertised Compensation, and none independently verified yet. Each record cites the provider's own page and a last-verified date. Category descriptions still explain research areas, not independently verified programs. Keep unknown information unknown. Do not invent payment evidence, reviews, or statistics.
 
 ## Local preview
 
@@ -14,7 +14,7 @@ The production site uses HTML, CSS, JavaScript, and JSON; it has no server-side 
 
 ## Updating opportunities
 
-Edit `data/opportunities.json`; it is a JSON array and currently contains no records. A record represents one specific paid activity, role, program, or engagement. The platform is the organization/service offering it. A platform can have multiple opportunity records when the compensation, eligibility, or process differs.
+Edit `data/opportunities.json`; it is a JSON array and currently contains 10 records. A record represents one specific paid activity, role, program, or engagement. The platform is the organization/service offering it. A platform can have multiple opportunity records when the compensation, eligibility, or process differs.
 
 A record supports these fields:
 
@@ -87,6 +87,6 @@ Commit the source and push to the intended GitHub repository. The workflow at `.
 
 The GoDaddy preview URL opened a private-access screen during the first visual check, so its styling could not yet be compared. The current visual system is an editorial field guide: warm paper, forest-green ink, a restrained rust accent, and minimal motion. CSS tokens are centralized in `assets/css/site.css` for straightforward restyling. The Google Fonts import is optional; system serif/sans fallbacks remain available if fonts cannot load. No external images are used.
 
-Still needed before launch: actual Substack publication URL, actual latest-issue URL, and source-backed opportunity records (including evidence and dates). A viewable reference or screenshots are needed to match the GoDaddy styling closely.
+Before launch, the site still needs the actual Substack publication URL and the actual latest-issue URL. Source-backed opportunity records are now in the data file. They remain at Advertised Compensation until independently verified. A viewable reference or screenshots are needed to match the GoDaddy styling closely.
 
 The `editorial_notes` field is for non-public editorial context. Do not put confidential or personal information in it: source files may be public in GitHub, and the build strips this field from the deployed JSON.
