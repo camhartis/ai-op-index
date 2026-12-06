@@ -130,9 +130,9 @@ for (const [index, record] of sourceData.entries()) {
     throw new Error(`${prefix} needs at least one source URL.`);
   }
 
-  for (const field of ['official_website', 'application_url', ...record.source_urls]) {
-    if (!isKnown(field)) continue;
-    requireHttpUrl(field, prefix);
+  for (const url of [record.official_website, record.application_url, ...record.source_urls]) {
+    if (!isKnown(url)) continue;
+    requireHttpUrl(url, prefix);
   }
 }
 
