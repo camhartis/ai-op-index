@@ -4,7 +4,7 @@ A small, static editorial directory operated by Hartis Consulting. The delivered
 
 ## Directory status
 
-The directory now holds 10 listings, all at Advertised Compensation, and none independently verified yet. Each record cites the provider's own page and a last-verified date. Category descriptions still explain research areas, not independently verified programs. Keep unknown information unknown. Do not invent payment evidence, reviews, or statistics.
+The directory now holds 10 listings. GLG is at Verified Payment. The other 9 are at Advertised Compensation. Each record cites the provider's own page and a last-verified date. Category descriptions still explain research areas, not independently verified programs. Keep unknown information unknown. Do not invent payment evidence, reviews, or statistics.
 
 ## Local preview
 
