@@ -178,20 +178,20 @@
     "compensation_basis": "Per engagement",
     "payment_method": "Not confirmed",
     "payment_frequency": "Not confirmed",
-    "estimated_time_to_first_payment": "Not confirmed. Payment follows project completion and the provider gives no timing. Work only starts if a client selects the expert.",
+    "estimated_time_to_first_payment": "Observed by the Index operator for survey work. A survey completed over a weekend paid out the following Thursday, roughly 4 to 5 days later. A second survey completed on a Monday had not paid out yet by the end of that week. Payout timing varies from one survey to the next. Consultation and advisory work still depends on client selection and project timing.",
     "payment_speed_bucket": null,
     "application_process": "Apply to become an expert, then get matched to a project, then engage if a client selects you, per the provider.",
     "application_status": "Status unknown",
-    "evidence_level": "Advertised Compensation",
-    "payment_evidence_notes": "Advertised by the provider. Not independently verified. No payment through this listing has been documented by the Index operator. No payment timing, no rate and no guarantee of any project. The page says clients make the final choice.",
+    "evidence_level": "Verified Payment",
+    "payment_evidence_notes": "The Index operator confirmed that a completed GLG survey paid out. Amounts are not published. Observed payout timing differed across two surveys. A survey completed over a weekend paid out the following Thursday, roughly 4 to 5 days later. A second survey completed on a Monday had not paid out yet by the end of that week. This confirms payment for completed survey work. It does not guarantee a project, a rate, or the same timing for every expert. Consultation and advisory work still depends on client selection and project timing, and the provider says clients make the final choice.",
     "referral_relationship": "Not confirmed",
     "referral_compensation_trigger": "Not confirmed",
     "referral_disclosure": "Not confirmed. This record uses the provider's plain URL, not a referral link.",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-13",
     "source_urls": [
       "https://glginsights.com/experts/"
     ],
-    "editorial_notes": "Draft record. Label stays Advertised Compensation until payment through this provider is independently documented. A third-party case study can be cited as supporting evidence but does not change the label."
+    "editorial_notes": "Upgraded to Verified Payment on 2026-12-13 based on payment the Index operator received for completed GLG survey work. Operator observation only. No amounts, rates, or earnings are recorded or published, per the permanent rule for this site."
   },
   {
     "id": "guidepoint-expert-network-advisors",
