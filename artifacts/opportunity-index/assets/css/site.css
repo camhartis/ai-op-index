@@ -7,6 +7,20 @@
 [hidden]{display:none!important}
 .opportunity-card h3 a{text-decoration:none;color:var(--forest)}
 .opportunity-card h3 a:hover{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+.index-table-wrap{width:100%;overflow-x:auto}
+.index-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.index-table th,.index-table td{padding:14px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px;color:var(--soft-ink)}
+.index-table th{font:10px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted);border-top:0;padding-top:8px}
+.index-table td:first-child,.index-table th:first-child{width:18%;padding-left:0}
+.index-table td:nth-child(2),.index-table th:nth-child(2){width:46%}
+.index-table td:nth-child(3),.index-table th:nth-child(3){width:14%}
+.index-table td:nth-child(4),.index-table th:nth-child(4){width:22%;padding-right:0}
+.index-table td a{color:var(--forest);font-weight:600;text-decoration:none}
+.index-table td a:hover{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+.index-table .affiliate-link{overflow-wrap:anywhere;font-weight:500}
+.index-table .tag{white-space:nowrap;display:inline-block}
+.tag.in-testing{border-color:var(--orange);color:var(--orange)}
+@media(max-width:680px){.index-table,.index-table thead,.index-table tbody,.index-table tr,.index-table th,.index-table td,.index-table td:nth-child(n),.index-table th:nth-child(n){display:block;width:100%;max-width:100%}.index-table{table-layout:auto}.index-table thead{display:none}.index-table tr{padding:16px 0;border-top:1px solid var(--line)}.index-table td,.index-table td:nth-child(n){padding:4px 0;border:0}.index-table td::before{content:attr(data-label);display:block;margin-bottom:3px;font:9px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}.index-table td:first-child{font:20px var(--serif);color:var(--ink)}.index-table td:first-child::before{font:9px var(--mono)}}
 .listing-links{display:flex;flex-wrap:wrap;gap:9px 13px;margin:8px 0}
 .referral-note{padding:10px 12px;border-left:2px solid var(--orange);background:#eae8df!important;font-size:11px!important}
 .page-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
