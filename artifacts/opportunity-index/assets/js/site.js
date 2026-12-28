@@ -68,7 +68,9 @@ function setupDirectory(records) {
   const speed = document.querySelector('#speed-filter');
   const sort = document.querySelector('#sort-filter');
   const emptyState = results.querySelector('[data-directory-empty]');
-  const staticCards = [...results.querySelectorAll('.opportunity-card[data-record-id]')];
+  const tableWrap = results.querySelector('[data-index-table]');
+  const tableBody = results.querySelector('#index-table-body');
+  const staticRows = [...results.querySelectorAll('.opportunity-row[data-record-id]')];
 
   if (!Array.isArray(records)) throw new Error('Invalid directory format');
 
@@ -84,18 +86,21 @@ function setupDirectory(records) {
   const render = () => {
     if (records.length === 0) {
       if (emptyState) emptyState.hidden = false;
+      if (tableWrap) tableWrap.hidden = true;
       document.querySelector('#results-meta').textContent =
         'Directory status: no listings have been published.';
       return;
     }
 
     if (emptyState) emptyState.hidden = true;
+    if (tableWrap) tableWrap.hidden = false;
     const query = search.value.trim().toLocaleLowerCase();
     const filtered = records.filter((record) => {
       const searchText = [
         record.name,
         record.platform,
         record.description,
+        record.overview,
         record.work_available,
       ].filter(Boolean).join(' ').toLocaleLowerCase();
 
@@ -107,7 +112,7 @@ function setupDirectory(records) {
     });
 
     filtered.sort((a, b) => sort.value === 'name'
-      ? a.name.localeCompare(b.name)
+      ? String(a.platform || a.name).localeCompare(String(b.platform || b.name))
       : String(b.last_verified || '').localeCompare(String(a.last_verified || '')));
 
     const meta = document.querySelector('#results-meta');
@@ -115,16 +120,17 @@ function setupDirectory(records) {
       ? `${filtered.length} ${filtered.length === 1 ? 'opportunity' : 'opportunities'} · sorted by ${sort.value === 'name' ? 'name' : 'recent verification'}`
       : 'No opportunities match these filters.';
 
-    if (staticCards.length > 0) {
+    if (staticRows.length > 0 && tableBody) {
       const visibleIds = new Set(filtered.map((record) => String(record.id)));
-      const cardById = new Map(staticCards.map((card) => [card.dataset.recordId, card]));
+      const rowById = new Map(staticRows.map((row) => [row.dataset.recordId, row]));
       for (const record of filtered) {
-        const card = cardById.get(String(record.id));
-        if (card) results.insertBefore(card, results.querySelector('[data-filter-empty]'));
+        const row = rowById.get(String(record.id));
+        if (row) tableBody.append(row);
       }
-      staticCards.forEach((card) => {
-        card.hidden = !visibleIds.has(card.dataset.recordId);
+      staticRows.forEach((row) => {
+        row.hidden = !visibleIds.has(row.dataset.recordId);
       });
+      if (tableWrap) tableWrap.hidden = filtered.length === 0;
       let noMatch = results.querySelector('[data-filter-empty]');
       if (filtered.length === 0 && !noMatch) {
         noMatch = document.createElement('div');
@@ -141,13 +147,21 @@ function setupDirectory(records) {
     }
 
     if (!filtered.length) {
-      results.innerHTML = `<div class="empty-state"><span class="empty-mark" aria-hidden="true">—</span><div><p class="eyebrow">NO MATCHES</p><h3>Nothing fits those filters.</h3><p>Try broadening your search or clearing one or more filters. No matching result does not mean no opportunities exist.</p><button class="button button-outline" type="button" data-clear-filters>Clear filters</button></div></div>`;
+      if (tableWrap) tableWrap.hidden = true;
+      const emptyMarkup = `<div class="empty-state" data-filter-empty><span class="empty-mark" aria-hidden="true">—</span><div><p class="eyebrow">NO MATCHES</p><h3>Nothing fits those filters.</h3><p>Try broadening your search or clearing one or more filters. No matching result does not mean no opportunities exist.</p><button class="button button-outline" type="button" data-clear-filters>Clear filters</button></div></div>`;
+      const existingEmpty = results.querySelector('[data-filter-empty]');
+      if (existingEmpty) existingEmpty.outerHTML = emptyMarkup;
+      else results.insertAdjacentHTML('beforeend', emptyMarkup);
       const clearButton = results.querySelector('[data-clear-filters]');
       if (clearButton) clearButton.onclick = clearFilters;
       return;
     }
 
-    results.innerHTML = filtered.map(cardMarkup).join('');
+    results.querySelector('[data-filter-empty]')?.remove();
+    if (tableBody) {
+      tableBody.innerHTML = filtered.map(rowMarkup).join('');
+      if (tableWrap) tableWrap.hidden = false;
+    }
   };
 
   function clearFilters() {
@@ -165,53 +179,30 @@ function setupDirectory(records) {
   render();
 }
 
-function cardMarkup(record) {
+function rowMarkup(record) {
   const detailUrl = `/opportunities/${slugFor(record.id)}/`;
-  const platform = record.platform && record.platform !== record.name
-    ? `<p>Platform: ${escapeHtml(record.platform)}</p>`
-    : '';
-  const work = known(record.work_available) ? record.work_available : record.description;
-  const compensation = known(record.advertised_compensation)
-    ? record.advertised_compensation
-    : record.compensation_description;
-  const paymentTiming = [record.payment_frequency, record.estimated_time_to_first_payment]
-    .filter(known).map(escapeHtml).join('<br>') || 'Not confirmed';
-  const referral = referralDisclosure(record);
-  const links = externalLinks(record);
-
-  return `<article class="opportunity-card" data-record-id="${escapeAttribute(record.id)}">
-    <div><span class="listing-label">${escapeHtml(record.category)}</span><h3><a href="${detailUrl}">${escapeHtml(record.name)}</a></h3>${platform}<p>${escapeHtml(known(work) ? work : 'Not confirmed')}</p><div class="listing-tags"><span class="tag">${escapeHtml(record.application_status)}</span><span class="tag evidence">${escapeHtml(record.evidence_level)}</span></div></div>
-    <div><span class="listing-label">COMPENSATION &amp; PAYMENT</span><p><strong>Advertised:</strong> ${escapeHtml(known(compensation) ? compensation : 'Not confirmed')}<br><strong>Basis:</strong> ${escapeHtml(known(record.compensation_basis) ? record.compensation_basis : 'Not confirmed')}<br><strong>Payment timing:</strong> ${paymentTiming}<br><strong>Payment evidence:</strong> ${escapeHtml(known(record.payment_evidence_notes) ? record.payment_evidence_notes : 'Not confirmed')}</p></div>
-    <div><span class="listing-label">WHO &amp; WHEN</span><p><strong>Eligibility:</strong> ${escapeHtml(known(record.eligibility) ? record.eligibility : 'Not confirmed')}<br><strong>Location:</strong> ${escapeHtml(known(record.geographic_availability) ? record.geographic_availability : 'Not confirmed')}<br><strong>Last verified:</strong> ${escapeHtml(record.last_verified)}<br><strong>Referral relationship:</strong> ${escapeHtml(record.referral_relationship)}</p>${referral}${links}<a class="arrow-link" href="${detailUrl}">Full opportunity details <span aria-hidden="true">↗</span></a></div>
-  </article>`;
+  const company = record.platform || record.name;
+  const overview = known(record.overview)
+    ? record.overview
+    : (known(record.description) ? record.description : record.work_available);
+  const statusClass = record.application_status === 'In Testing'
+    ? 'tag in-testing'
+    : record.application_status === 'Verified Payment'
+      ? 'tag evidence'
+      : 'tag';
+  return `<tr class="opportunity-row" data-record-id="${escapeAttribute(record.id)}">
+    <td data-label="Company"><a href="${detailUrl}">${escapeHtml(company)}</a></td>
+    <td data-label="Overview">${escapeHtml(known(overview) ? overview : 'Not confirmed')}</td>
+    <td data-label="Status"><span class="${statusClass}">${escapeHtml(record.application_status)}</span></td>
+    <td data-label="Affiliate Link">${affiliateMarkup(record)}</td>
+  </tr>`;
 }
 
-function externalLinks(record) {
-  const sources = Array.isArray(record.source_urls)
-    ? record.source_urls.filter(isHttpUrl).map((url) =>
-      `<a class="arrow-link" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>`,
-    ).join(' ')
-    : '';
-  const official = isHttpUrl(record.official_website)
-    ? `<a class="arrow-link" href="${escapeAttribute(record.official_website)}" target="_blank" rel="noopener noreferrer">Official website <span aria-hidden="true">↗</span></a>`
-    : '';
-  const application = isHttpUrl(record.application_url)
-    ? `<a class="arrow-link" href="${escapeAttribute(record.application_url)}" target="_blank" rel="noopener noreferrer">Application page <span aria-hidden="true">↗</span></a>`
-    : '';
-  return `<div class="listing-links">${official}${application}${sources}</div>`;
-}
-
-function referralDisclosure(record) {
-  if (record.referral_relationship === 'Yes') {
-    const details = known(record.referral_disclosure)
-      ? escapeHtml(record.referral_disclosure)
-      : 'The specific referral terms are not confirmed.';
-    const trigger = known(record.referral_compensation_trigger)
-      ? escapeHtml(record.referral_compensation_trigger)
-      : 'Not confirmed';
-    return `<p class="referral-note"><strong>Referral or affiliate relationship.</strong> ${details}<br><strong>Known trigger:</strong> ${trigger}</p>`;
+function affiliateMarkup(record) {
+  if (isHttpUrl(record.affiliate_link)) {
+    return `<a class="affiliate-link" href="${escapeAttribute(record.affiliate_link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(record.affiliate_link)}</a>`;
   }
-  return `<p class="referral-note"><strong>Referral relationship:</strong> ${escapeHtml(record.referral_relationship || 'Not confirmed')}</p>`;
+  return 'TBD';
 }
 
 function known(input) {

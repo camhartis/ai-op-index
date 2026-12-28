@@ -30,7 +30,8 @@ For each listing:
 - Cite source URLs and set `last_verified` to the ISO date they were checked.
 - Keep evidence status separate from application status.
 - Use only `Verified Payment`, `Verified Opportunity`, or `Advertised Compensation` for evidence level.
-- Use only `Currently accepting applications`, `Applications temporarily unavailable`, or `Status unknown` unless another supported status is explicitly added.
+- Use only `Currently accepting applications`, `Applications temporarily closed`, `Waitlist`, `Program paused`, `Status unknown`, `In Testing`, or `Verified Payment` unless another supported status is explicitly added.
+- Keep one directory row per company, with a high-level overview and an Affiliate Link value (`TBD` when no affiliate URL is available).
 - Disclose referral relationships and their compensation triggers when applicable.
 - Do not include personal or confidential information in `editorial_notes`; public source files may expose it.
 

@@ -16,6 +16,8 @@ const applicationStatuses = new Set([
   'Waitlist',
   'Program paused',
   'Status unknown',
+  'In Testing',
+  'Verified Payment',
 ]);
 const referralStatuses = new Set(['Yes', 'No', 'Not confirmed']);
 const referralTriggers = new Set([
@@ -130,7 +132,7 @@ for (const [index, record] of sourceData.entries()) {
     throw new Error(`${prefix} needs at least one source URL.`);
   }
 
-  for (const url of [record.official_website, record.application_url, ...record.source_urls]) {
+  for (const url of [record.official_website, record.application_url, record.affiliate_link, ...record.source_urls]) {
     if (!isKnown(url)) continue;
     requireHttpUrl(url, prefix);
   }
@@ -138,13 +140,13 @@ for (const [index, record] of sourceData.entries()) {
 
 const indexPath = path.join(outputRoot, 'index.html');
 let indexHtml = await readFile(indexPath, 'utf8');
-const cardSlot = '<template id="opportunity-cards"></template>';
-if (!indexHtml.includes(cardSlot)) {
-  throw new Error('The homepage is missing the static opportunity-card template slot.');
+const rowSlot = '<tbody id="index-table-body"></tbody>';
+if (!indexHtml.includes(rowSlot)) {
+  throw new Error('The homepage is missing the static opportunity table body.');
 }
 
-const cards = sourceData.map(renderDirectoryCard).join('\n');
-indexHtml = indexHtml.replace(cardSlot, cards);
+const rows = sourceData.map(renderDirectoryRow).join('\n');
+indexHtml = indexHtml.replace(rowSlot, `<tbody id="index-table-body">\n${rows}\n</tbody>`);
 if (sourceData.length > 0) {
   indexHtml = indexHtml.replace('data-directory-empty', 'data-directory-empty hidden');
 }
@@ -206,52 +208,38 @@ await writeFile(path.join(outputRoot, 'sitemap.xml'), sitemap);
 
 console.info(`Generated static pages for ${sourceData.length} opportunities.`);
 
-function renderDirectoryCard(record) {
+function companyName(record) {
+  return record.platform || record.name;
+}
+
+function overviewText(record) {
+  if (isKnown(record.overview)) return String(record.overview);
+  if (isKnown(record.description)) return String(record.description);
+  return value(record.work_available);
+}
+
+function affiliateMarkup(record) {
+  if (isHttpUrl(record.affiliate_link)) {
+    return `<a class="affiliate-link" href="${escapeAttribute(record.affiliate_link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(record.affiliate_link)}</a>`;
+  }
+  return 'TBD';
+}
+
+function statusClass(status) {
+  if (status === 'In Testing') return 'tag in-testing';
+  if (status === 'Verified Payment') return 'tag evidence';
+  return 'tag';
+}
+
+function renderDirectoryRow(record) {
   const slug = slugFor(record.id);
   const detailUrl = `/opportunities/${slug}/`;
-  const platform = record.platform && record.platform !== record.name
-    ? `<p>Platform: ${escapeHtml(record.platform)}</p>`
-    : '';
-  const work = value(record.work_available) !== 'Not confirmed'
-    ? value(record.work_available)
-    : value(record.description);
-  const compensation = value(record.advertised_compensation) !== 'Not confirmed'
-    ? value(record.advertised_compensation)
-    : value(record.compensation_description);
-  const paymentTiming = [
-    record.payment_frequency,
-    record.estimated_time_to_first_payment,
-  ].filter(isKnown).map(escapeHtml).join('<br>');
-  const links = renderExternalLinks(record);
-  const searchText = [
-    record.name,
-    record.platform,
-    record.category,
-    record.description,
-    record.work_available,
-    record.eligibility,
-  ].filter(Boolean).join(' ').toLowerCase();
-
-  return `<article class="opportunity-card" data-record-id="${escapeAttribute(record.id)}">
-  <div>
-    <span class="listing-label">${escapeHtml(record.category)}</span>
-    <h3><a href="${detailUrl}">${escapeHtml(record.name)}</a></h3>
-    ${platform}
-    <p>${escapeHtml(work)}</p>
-    <div class="listing-tags"><span class="tag">${escapeHtml(record.application_status)}</span><span class="tag evidence">${escapeHtml(record.evidence_level)}</span></div>
-  </div>
-  <div>
-    <span class="listing-label">COMPENSATION &amp; PAYMENT</span>
-    <p><strong>Advertised:</strong> ${escapeHtml(compensation)}<br><strong>Basis:</strong> ${escapeHtml(value(record.compensation_basis))}<br><strong>Payment timing:</strong> ${paymentTiming || 'Not confirmed'}<br><strong>Payment evidence:</strong> ${escapeHtml(value(record.payment_evidence_notes))}</p>
-  </div>
-  <div>
-    <span class="listing-label">WHO &amp; WHEN</span>
-    <p><strong>Eligibility:</strong> ${escapeHtml(value(record.eligibility))}<br><strong>Location:</strong> ${escapeHtml(value(record.geographic_availability))}<br><strong>Last verified:</strong> ${escapeHtml(record.last_verified)}<br><strong>Referral relationship:</strong> ${escapeHtml(record.referral_relationship)}</p>
-    ${links}
-    <a class="arrow-link" href="${detailUrl}">Full opportunity details <span aria-hidden="true">↗</span></a>
-  </div>
-  <span hidden data-category="${escapeAttribute(record.category)}" data-status="${escapeAttribute(record.application_status)}" data-evidence="${escapeAttribute(record.evidence_level)}" data-payment-speed="${escapeAttribute(record.payment_speed_bucket ?? '')}" data-search="${escapeAttribute(searchText)}" data-verified="${escapeAttribute(record.last_verified)}"></span>
-</article>`;
+  return `<tr class="opportunity-row" data-record-id="${escapeAttribute(record.id)}">
+  <td data-label="Company"><a href="${detailUrl}">${escapeHtml(companyName(record))}</a></td>
+  <td data-label="Overview">${escapeHtml(overviewText(record))}</td>
+  <td data-label="Status"><span class="${statusClass(record.application_status)}">${escapeHtml(record.application_status)}</span></td>
+  <td data-label="Affiliate Link">${affiliateMarkup(record)}</td>
+</tr>`;
 }
 
 function renderExternalLinks(record) {
@@ -275,7 +263,7 @@ function referralDisclosureLabel(record) {
 }
 
 function renderOpportunityPage(record, pagePath, stylesheetPath, scriptPath) {
-  const title = `${record.name} — Opportunity Details | The Opportunity Index`;
+  const title = `${record.name} Opportunity Details | The Opportunity Index`;
   const summary = value(record.description) !== 'Not confirmed'
     ? value(record.description)
     : value(record.work_available);
@@ -292,9 +280,12 @@ function renderOpportunityPage(record, pagePath, stylesheetPath, scriptPath) {
   const applicationLink = isKnown(record.application_url)
     ? `<a class="button button-dark" href="${escapeAttribute(record.application_url)}" target="_blank" rel="noopener noreferrer">View application page <span aria-hidden="true">↗</span></a>`
     : '';
+  const affiliateDetail = isHttpUrl(record.affiliate_link)
+    ? `<p><strong>Affiliate Link:</strong> <a class="contact-link" href="${escapeAttribute(record.affiliate_link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(record.affiliate_link)}</a></p>`
+    : `<p><strong>Affiliate Link:</strong> TBD</p>`;
   const actionDisclosure = record.referral_relationship === 'Yes'
-    ? `<div class="callout"><p><strong>Referral or affiliate relationship:</strong> Hartis reports this link as a referral relationship. ${escapeHtml(value(record.referral_disclosure))}</p><p><strong>Known compensation trigger:</strong> ${escapeHtml(value(record.referral_compensation_trigger))}. This relationship does not affect the evidence label.</p></div>`
-    : `<p><strong>Referral relationship:</strong> ${escapeHtml(record.referral_relationship)}. Read the <a class="contact-link" href="/disclosure.html">full disclosure</a>.</p>`;
+    ? `<div class="callout"><p><strong>Referral or affiliate relationship:</strong> Hartis reports this link as a referral relationship. ${escapeHtml(value(record.referral_disclosure))}</p><p><strong>Known compensation trigger:</strong> ${escapeHtml(value(record.referral_compensation_trigger))}. This relationship does not affect the evidence label.</p>${affiliateDetail}</div>`
+    : `<p><strong>Referral relationship:</strong> ${escapeHtml(record.referral_relationship)}. Read the <a class="contact-link" href="/disclosure.html">full disclosure</a>.</p>${affiliateDetail}`;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -389,6 +380,15 @@ function requireHttpUrl(url, recordPrefix) {
     if (!['https:', 'http:'].includes(parsed.protocol)) throw new Error();
   } catch {
     throw new Error(`${recordPrefix} contains a non-HTTP source or link URL.`);
+  }
+}
+
+function isHttpUrl(value) {
+  if (!value) return false;
+  try {
+    return ['https:', 'http:'].includes(new URL(value).protocol);
+  } catch {
+    return false;
   }
 }
 

@@ -4,7 +4,7 @@ A small, static editorial directory operated by Hartis Consulting. The delivered
 
 ## Directory status
 
-The directory now holds 10 listings. GLG is at Verified Payment. The other 9 are at Advertised Compensation. Each record cites the provider's own page and a last-verified date. Category descriptions still explain research areas, not independently verified programs. Keep unknown information unknown. Do not invent payment evidence, reviews, or statistics.
+The directory now holds 15 listings, one row per company. Six weekend platforms are In Testing: Mercor, Coleman Research, Catalant, Emporia Research (Polis), Respondent, and Curri. GLG and Maven are Verified Payment. Each record cites the provider's own page and a last-verified date. Category descriptions still explain research areas, not independently verified programs. Keep unknown information unknown. Do not invent payment evidence, reviews, or statistics.
 
 ## Local preview
 
@@ -14,7 +14,7 @@ The production site uses HTML, CSS, JavaScript, and JSON; it has no server-side 
 
 ## Updating opportunities
 
-Edit `data/opportunities.json`; it is a JSON array and currently contains 10 records. A record represents one specific paid activity, role, program, or engagement. The platform is the organization/service offering it. A platform can have multiple opportunity records when the compensation, eligibility, or process differs.
+Edit `data/opportunities.json`; it is a JSON array and currently contains 15 records. Keep one record per company, with a high-level overview. The platform is the organization/service offering it. Do not split one company into role-by-role rows.
 
 A record supports these fields:
 
@@ -47,11 +47,13 @@ A record supports these fields:
   "referral_disclosure": "Not confirmed",
   "last_verified": "YYYY-MM-DD",
   "source_urls": ["https://official.example/terms"],
-  "editorial_notes": "Internal editorial context"
+  "editorial_notes": "Internal editorial context",
+  "overview": "High-level company overview for the index table",
+  "affiliate_link": null
 }
 ```
 
-Only use the evidence labels `Verified Payment`, `Verified Opportunity`, and `Advertised Compensation`. Application status is separate: `Currently accepting applications`, `Applications temporarily closed`, `Waitlist`, `Program paused`, or `Status unknown`. Do not upgrade a label based on provider reputation. Every public record must have at least one relevant source and an authentic `last_verified` date. If a fact is unknown, write `Not confirmed` or leave it null; never infer payment terms. `payment_speed_bucket` may be `within_7_days`, `within_8_to_30_days`, `over_30_days`, or `null`; set it only when a source supports the estimate. The filter never guesses a speed from vague wording.
+Only use the evidence labels `Verified Payment`, `Verified Opportunity`, and `Advertised Compensation`. Application status is separate: `Currently accepting applications`, `Applications temporarily closed`, `Waitlist`, `Program paused`, `Status unknown`, `In Testing`, or `Verified Payment`. Do not upgrade a label based on provider reputation. Every public record must have at least one relevant source and an authentic `last_verified` date. If a fact is unknown, write `Not confirmed` or leave it null; never infer payment terms. `payment_speed_bucket` may be `within_7_days`, `within_8_to_30_days`, `over_30_days`, or `null`; set it only when a source supports the estimate. The filter never guesses a speed from vague wording.
 
 ### Add or edit
 
@@ -59,7 +61,7 @@ Only use the evidence labels `Verified Payment`, `Verified Opportunity`, and `Ad
 2. Use a distinct `id` per opportunity, even if two entries share a platform.
 3. Confirm the official opportunity and application pages. Record what the source actually says, not a generalized rate or promise.
 4. Set the evidence and application statuses independently; cite source URLs and the real date they were checked.
-5. Set referral relationship to `Yes`, `No`, or `Not confirmed`. If `Yes`, disclose the known trigger and put the disclosure near relevant links. Do not invent the relationship or trigger.
+5. Set referral relationship to `Yes`, `No`, or `Not confirmed`. If `Yes`, disclose the known trigger and put the disclosure near relevant links. Do not invent the relationship or trigger. Put a live affiliate URL in `affiliate_link`, or leave it null to show `TBD` in the index table.
 6. Run `npm run build`; this validates the JSON, generates individual crawlable detail pages, and updates the sitemap. Preview and check search, filters, sorting, external links, and mobile layout before publishing.
 
 ### Change status, verification date, or referral details
