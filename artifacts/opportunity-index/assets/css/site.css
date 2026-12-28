@@ -11,9 +11,9 @@
 .index-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .index-table th,.index-table td{padding:14px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px;color:var(--soft-ink)}
 .index-table th{font:10px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted);border-top:0;padding-top:8px}
-.index-table td:first-child,.index-table th:first-child{width:18%;padding-left:0}
-.index-table td:nth-child(2),.index-table th:nth-child(2){width:46%}
-.index-table td:nth-child(3),.index-table th:nth-child(3){width:14%}
+.index-table td:first-child,.index-table th:first-child{width:16%;padding-left:0}
+.index-table td:nth-child(2),.index-table th:nth-child(2){width:44%}
+.index-table td:nth-child(3),.index-table th:nth-child(3){width:18%}
 .index-table td:nth-child(4),.index-table th:nth-child(4){width:22%;padding-right:0}
 .index-table td a{color:var(--forest);font-weight:600;text-decoration:none}
 .index-table td a:hover{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}

@@ -17,6 +17,7 @@ const applicationStatuses = new Set([
   'Program paused',
   'Status unknown',
   'In Testing',
+  'Verified Payment',
 ]);
 const referralStatuses = new Set(['Yes', 'No', 'Not confirmed']);
 const referralTriggers = new Set([
@@ -225,7 +226,9 @@ function affiliateMarkup(record) {
 }
 
 function statusClass(status) {
-  return status === 'In Testing' ? 'tag in-testing' : 'tag';
+  if (status === 'In Testing') return 'tag in-testing';
+  if (status === 'Verified Payment') return 'tag evidence';
+  return 'tag';
 }
 
 function renderDirectoryRow(record) {

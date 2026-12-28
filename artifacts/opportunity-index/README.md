@@ -4,7 +4,7 @@ A small, static editorial directory operated by Hartis Consulting. The delivered
 
 ## Directory status
 
-The directory now holds 14 listings, one row per company. Seven weekend platforms are In Testing: Mercor, GLG, Coleman Research, Catalant, Emporia Research (Polis), Respondent, and Curri. GLG remains at Verified Payment for completed survey work. Each record cites the provider's own page and a last-verified date. Category descriptions still explain research areas, not independently verified programs. Keep unknown information unknown. Do not invent payment evidence, reviews, or statistics.
+The directory now holds 15 listings, one row per company. Six weekend platforms are In Testing: Mercor, Coleman Research, Catalant, Emporia Research (Polis), Respondent, and Curri. GLG and Maven are Verified Payment. Each record cites the provider's own page and a last-verified date. Category descriptions still explain research areas, not independently verified programs. Keep unknown information unknown. Do not invent payment evidence, reviews, or statistics.
 
 ## Local preview
 
@@ -14,7 +14,7 @@ The production site uses HTML, CSS, JavaScript, and JSON; it has no server-side 
 
 ## Updating opportunities
 
-Edit `data/opportunities.json`; it is a JSON array and currently contains 14 records. Keep one record per company, with a high-level overview. The platform is the organization/service offering it. Do not split one company into role-by-role rows.
+Edit `data/opportunities.json`; it is a JSON array and currently contains 15 records. Keep one record per company, with a high-level overview. The platform is the organization/service offering it. Do not split one company into role-by-role rows.
 
 A record supports these fields:
 
@@ -53,7 +53,7 @@ A record supports these fields:
 }
 ```
 
-Only use the evidence labels `Verified Payment`, `Verified Opportunity`, and `Advertised Compensation`. Application status is separate: `Currently accepting applications`, `Applications temporarily closed`, `Waitlist`, `Program paused`, `Status unknown`, or `In Testing`. Do not upgrade a label based on provider reputation. Every public record must have at least one relevant source and an authentic `last_verified` date. If a fact is unknown, write `Not confirmed` or leave it null; never infer payment terms. `payment_speed_bucket` may be `within_7_days`, `within_8_to_30_days`, `over_30_days`, or `null`; set it only when a source supports the estimate. The filter never guesses a speed from vague wording.
+Only use the evidence labels `Verified Payment`, `Verified Opportunity`, and `Advertised Compensation`. Application status is separate: `Currently accepting applications`, `Applications temporarily closed`, `Waitlist`, `Program paused`, `Status unknown`, `In Testing`, or `Verified Payment`. Do not upgrade a label based on provider reputation. Every public record must have at least one relevant source and an authentic `last_verified` date. If a fact is unknown, write `Not confirmed` or leave it null; never infer payment terms. `payment_speed_bucket` may be `within_7_days`, `within_8_to_30_days`, `over_30_days`, or `null`; set it only when a source supports the estimate. The filter never guesses a speed from vague wording.
 
 ### Add or edit
 

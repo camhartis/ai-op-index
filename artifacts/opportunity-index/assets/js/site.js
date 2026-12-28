@@ -185,7 +185,11 @@ function rowMarkup(record) {
   const overview = known(record.overview)
     ? record.overview
     : (known(record.description) ? record.description : record.work_available);
-  const statusClass = record.application_status === 'In Testing' ? 'tag in-testing' : 'tag';
+  const statusClass = record.application_status === 'In Testing'
+    ? 'tag in-testing'
+    : record.application_status === 'Verified Payment'
+      ? 'tag evidence'
+      : 'tag';
   return `<tr class="opportunity-row" data-record-id="${escapeAttribute(record.id)}">
     <td data-label="Company"><a href="${detailUrl}">${escapeHtml(company)}</a></td>
     <td data-label="Overview">${escapeHtml(known(overview) ? overview : 'Not confirmed')}</td>

@@ -178,7 +178,7 @@
     "official_website": "https://glginsights.com/",
     "application_url": "https://glginsights.com/experts/",
     "category": "AI-related expert work",
-    "description": "Expert-network consultations and surveys.",
+    "description": "Expert-network consultations and surveys. Verified paid; payout took 5 days once approved.",
     "work_available": "Expert-network consultations and surveys.",
     "eligibility": "Experts are matched to client requests by fit. Not confirmed for minimum years of experience.",
     "geographic_availability": "Not confirmed",
@@ -188,12 +188,12 @@
     "compensation_basis": "Per engagement",
     "payment_method": "Not confirmed",
     "payment_frequency": "Not confirmed",
-    "estimated_time_to_first_payment": "Observed by the Index operator for survey work. A survey completed over a weekend paid out the following Thursday, roughly 4 to 5 days later. A second survey completed on a Monday had not paid out yet by the end of that week. Payout timing varies from one survey to the next. Consultation and advisory work still depends on client selection and project timing.",
-    "payment_speed_bucket": null,
+    "estimated_time_to_first_payment": "Payout took 5 days once approved, per the Index operator.",
+    "payment_speed_bucket": "within_7_days",
     "application_process": "Apply to become an expert, then get matched to a project, then engage if a client selects you, per the provider.",
-    "application_status": "In Testing",
+    "application_status": "Verified Payment",
     "evidence_level": "Verified Payment",
-    "payment_evidence_notes": "The Index operator confirmed that a completed GLG survey paid out. Amounts are not published. Observed payout timing differed across two surveys. A survey completed over a weekend paid out the following Thursday, roughly 4 to 5 days later. A second survey completed on a Monday had not paid out yet by the end of that week. This confirms payment for completed survey work. It does not guarantee a project, a rate, or the same timing for every expert. Consultation and advisory work still depends on client selection and project timing, and the provider says clients make the final choice.",
+    "payment_evidence_notes": "The Index operator confirmed that GLG paid. Amounts are not published. Payout took 5 days once approved. This confirms payment for completed work. It does not guarantee a project, a rate, or the same timing for every expert.",
     "referral_relationship": "Not confirmed",
     "referral_compensation_trigger": "Not confirmed",
     "referral_disclosure": "Not confirmed. This record uses the provider's plain URL, not a referral link.",
@@ -201,8 +201,8 @@
     "source_urls": [
       "https://glginsights.com/experts/"
     ],
-    "editorial_notes": "Updated 2026-12-28. Status set to In Testing. Overview kept to one high-level company row. Prior Verified Payment evidence for completed survey work is retained on the detail record. Affiliate link is TBD.",
-    "overview": "Expert-network consultations and surveys.",
+    "editorial_notes": "Updated 2026-12-28. Directory status set to Verified Payment. Overview notes verified paid and 5-day payout once approved. Affiliate link is TBD.",
+    "overview": "Expert-network consultations and surveys. Verified paid; payout took 5 days once approved.",
     "affiliate_link": null
   },
   {
@@ -479,6 +479,41 @@
     ],
     "editorial_notes": "Added 2026-12-28 as a weekend platform the Index operator applied to or worked on. Status is In Testing. Affiliate link is TBD.",
     "overview": "On-demand B2B construction and industrial supply delivery (instant debit payout).",
+    "affiliate_link": null
+  },
+  {
+    "id": "maven-expert-network",
+    "name": "Maven",
+    "platform": "Maven",
+    "official_website": "https://www.maven.co/",
+    "application_url": "https://www.maven.co/become-a-consultant",
+    "category": "AI-related expert work",
+    "description": "Expert-network consultations and advisory. Verified paid; payout took 2 months because they replaced their payment platform.",
+    "work_available": "Expert-network consultations and advisory.",
+    "eligibility": "Not confirmed",
+    "geographic_availability": "Not confirmed",
+    "experience_requirements": "Not confirmed",
+    "compensation_description": "Not confirmed",
+    "advertised_compensation": "Not confirmed",
+    "compensation_basis": "Not confirmed",
+    "payment_method": "Not confirmed",
+    "payment_frequency": "Not confirmed",
+    "estimated_time_to_first_payment": "Payout took 2 months because Maven replaced their payment platform, per the Index operator.",
+    "payment_speed_bucket": "over_30_days",
+    "application_process": "Not confirmed",
+    "application_status": "Verified Payment",
+    "evidence_level": "Verified Payment",
+    "payment_evidence_notes": "The Index operator confirmed that Maven paid. Amounts are not published. Payout took 2 months because they replaced their payment platform. This confirms payment for completed work. It does not guarantee a project, a rate, or the same timing for every expert.",
+    "referral_relationship": "Not confirmed",
+    "referral_compensation_trigger": "Not confirmed",
+    "referral_disclosure": "Not confirmed. This record uses the provider's plain URL, not a referral link.",
+    "last_verified": "2026-12-28",
+    "source_urls": [
+      "https://www.maven.co/",
+      "https://www.maven.co/become-a-consultant"
+    ],
+    "editorial_notes": "Added 2026-12-28. Directory status set to Verified Payment. Overview notes verified paid and a 2-month payout after a payment-platform replacement. Affiliate link is TBD.",
+    "overview": "Expert-network consultations and advisory. Verified paid; payout took 2 months because they replaced their payment platform.",
     "affiliate_link": null
   }
 ]
