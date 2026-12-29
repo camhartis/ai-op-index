@@ -262,16 +262,16 @@
     "application_status": "In Testing",
     "evidence_level": "Advertised Compensation",
     "payment_evidence_notes": "The Index operator is testing Respondent. Payment through this listing has not yet been independently documented on the Index. Compensation and payout timing above are the working notes from that testing.",
-    "referral_relationship": "Not confirmed",
+    "referral_relationship": "Yes",
     "referral_compensation_trigger": "Not confirmed",
-    "referral_disclosure": "Not confirmed. This record uses the provider's plain URL, not a referral link.",
-    "last_verified": "2026-12-28",
+    "referral_disclosure": "This listing uses a Respondent affiliate link. Hartis may receive compensation if a visitor uses the link. The exact qualifying action is not confirmed.",
+    "last_verified": "2026-12-29",
     "source_urls": [
       "https://www.respondent.io/participants"
     ],
-    "editorial_notes": "Updated 2026-12-28. Status set to In Testing. Overview consolidated to one company row. Affiliate link is TBD.",
+    "editorial_notes": "Updated 2026-12-29. Status remains In Testing. Affiliate link added.",
     "overview": "Paid B2B and user research interviews ($30-$150+, 5-7 business day payout).",
-    "affiliate_link": null
+    "affiliate_link": "https://app.respondent.io/r/cameronhartis-9b58205347e6"
   },
   {
     "id": "prolific-paid-online-studies",
@@ -488,7 +488,7 @@
     "official_website": "https://www.maven.co/",
     "application_url": "https://www.maven.co/become-a-consultant",
     "category": "AI-related expert work",
-    "description": "Expert-network consultations and advisory. Verified paid; payout took 2 months because they replaced their payment platform.",
+    "description": "Expert-network consultations and advisory. Verified paid by PayPal through Tipalti; payout took 2 months because they replaced their payment platform.",
     "work_available": "Expert-network consultations and advisory.",
     "eligibility": "Not confirmed",
     "geographic_availability": "Not confirmed",
@@ -512,8 +512,43 @@
       "https://www.maven.co/",
       "https://www.maven.co/become-a-consultant"
     ],
-    "editorial_notes": "Added 2026-12-28. Directory status set to Verified Payment. Overview notes verified paid and a 2-month payout after a payment-platform replacement. Affiliate link is TBD.",
-    "overview": "Expert-network consultations and advisory. Verified paid; payout took 2 months because they replaced their payment platform.",
+    "editorial_notes": "Updated 2026-12-29. Directory status remains Verified Payment. Overview notes verified paid by PayPal through Tipalti and a 2-month payout after a payment-platform replacement. Affiliate link is TBD.",
+    "overview": "Expert-network consultations and advisory. Verified paid by PayPal through Tipalti; payout took 2 months because they replaced their payment platform.",
+    "affiliate_link": null
+  },
+  {
+    "id": "office-hours-expert-consultations",
+    "name": "Office Hours",
+    "platform": "Office Hours",
+    "official_website": "https://officehours.com/",
+    "application_url": "https://officehours.com/how-it-works/experts",
+    "category": "AI-related expert work",
+    "description": "Expert network. Paid 30-minute consultations ($180 per 30 minutes); invites arrive by SMS.",
+    "work_available": "Expert network. Paid 30-minute consultations ($180 per 30 minutes); invites arrive by SMS.",
+    "eligibility": "Not confirmed",
+    "geographic_availability": "Not confirmed",
+    "experience_requirements": "Not confirmed",
+    "compensation_description": "Index operator notes: $180 per 30 minutes.",
+    "advertised_compensation": "$180 per 30 minutes",
+    "compensation_basis": "Per 30 minutes",
+    "payment_method": "Not confirmed",
+    "payment_frequency": "Not confirmed",
+    "estimated_time_to_first_payment": "Not confirmed",
+    "payment_speed_bucket": null,
+    "application_process": "Not confirmed",
+    "application_status": "In Testing",
+    "evidence_level": "Advertised Compensation",
+    "payment_evidence_notes": "The Index operator is testing Office Hours. Payment through this listing has not yet been independently documented on the Index. Compensation and invite method above are the working notes from that testing.",
+    "referral_relationship": "Not confirmed",
+    "referral_compensation_trigger": "Not confirmed",
+    "referral_disclosure": "Not confirmed. This record uses the provider's plain URL, not a referral link.",
+    "last_verified": "2026-12-29",
+    "source_urls": [
+      "https://officehours.com/",
+      "https://officehours.com/how-it-works/experts"
+    ],
+    "editorial_notes": "Added 2026-12-29. Status is In Testing. Affiliate link is TBD.",
+    "overview": "Expert network. Paid 30-minute consultations ($180 per 30 minutes); invites arrive by SMS.",
     "affiliate_link": null
   }
 ]
